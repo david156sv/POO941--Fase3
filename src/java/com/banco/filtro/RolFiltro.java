@@ -1,0 +1,65 @@
+package com.banco.filtro;
+
+import com.banco.modelo.Rol;
+import com.banco.modelo.Usuario;
+import com.banco.util.SesionUtil;
+import com.banco.util.log.ControlLog;
+import javax.servlet.Filter;
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.apache.logging.log4j.Logger;
+
+/**
+ * FILTRO 2 de seguridad: revisa que el ROL del usuario pueda entrar a la URL.
+ *
+ * Se ejecuta despues de SesionFiltro (el orden esta en web.xml), asi que aqui
+ * ya sabemos que hay un usuario logueado.
+ *
+ * Reglas:
+ *   /admin/...   -> solo Administrador
+ *   /cajero/...  -> solo Cajero
+ *   /cliente/... -> solo Cliente
+ *
+ * Si un Cajero escribe a mano /admin/inicio en el navegador, este filtro lo
+ * detiene con error 403 (Prohibido). Asi se evitan accesos no autorizados por URL.
+ *
+ * @author Equipo POO941
+ */
+public class RolFiltro implements Filter {
+
+    private static final Logger log = ControlLog.getLog(RolFiltro.class);
+
+    @Override
+    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
+            throws IOException, ServletException {
+
+        HttpServletRequest request = (HttpServletRequest) req;
+        HttpServletResponse response = (HttpServletResponse) res;
+
+        Usuario usuario = SesionUtil.usuarioActual(request);
+
+        // getServletPath() devuelve la URL sin el nombre del proyecto
+        // ejemplo: /BancoUDBWeb/cajero/inicio -> /cajero/inicio
+        String ruta = request.getServletPath();
+
+        // ¿de que rol es esta URL?
+        Rol rolNecesario = Rol.duenoDeRuta(ruta);
+
+        // si por alguna razon no hay usuario, o el rol no coincide -> acceso denegado
+        if (usuario == null || rolNecesario == null || usuario.getRol() != rolNecesario) {
+            log.warn("Acceso denegado a " + ruta + " para " + usuario);
+            // sendError(403) hace que Tomcat muestre la pagina de error 403 de web.xml
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;   // no seguimos
+        }
+
+        log.debug("Rol " + usuario.getRol() + " autorizado para " + ruta);
+        // el rol es correcto: dejamos pasar
+        chain.doFilter(request, response);
+    }
+}

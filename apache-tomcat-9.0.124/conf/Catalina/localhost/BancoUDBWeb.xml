@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuracion de Tomcat para este proyecto: path = nombre en la URL -->
+<!-- http://localhost:8080/BancoUDBWeb -->
+<Context docBase="C:/Users/omnisport/Documents/NetBeansProjects/BancoUDBWeb/build/web" path="/BancoUDBWeb"/>

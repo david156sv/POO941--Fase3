@@ -1,0 +1,10 @@
+Rol		Correo		Contraseña
+Administrador	admin@bancoudb.com	Admin123
+Cajero		cajero@bancoudb.com	Cajero123
+Cliente		juan.perez@correo.com	Cliente123
+Cliente		maria.gomez@correo.com	Cliente123
+Cliente		carlos.m@correo.com	Cliente123
+Cliente		ana.h@correo.com	Cliente123
+Cliente		jonafelixsegura@gmail.com	Cliente123
+Cliente		orlado@gmail.com	Cliente123
+Cliente (Inactivo)	josemendez@gmail.com	Cliente123

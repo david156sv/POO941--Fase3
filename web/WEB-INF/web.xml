@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    web.xml = archivo de configuracion del proyecto web (descriptor de despliegue).
+    Tomcat lo lee al arrancar la aplicacion.
+    Version 4.0 = Servlet 4.0 / Java EE 8 (la que soporta Tomcat 9, paquetes javax.servlet).
+
+    Los servlets se registran con la anotacion @WebServlet en cada clase,
+    pero los FILTROS se registran aqui para poder definir el ORDEN en que se ejecutan.
+-->
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>BancoUDBWeb</display-name>
+
+    <!-- ================= SESIONES ================= -->
+    <session-config>
+        <!-- la sesion se cierra sola despues de 15 minutos sin usar la pagina -->
+        <session-timeout>15</session-timeout>
+        <cookie-config>
+            <!-- la cookie JSESSIONID no se puede leer con JavaScript (protege contra robo de sesion) -->
+            <http-only>true</http-only>
+        </cookie-config>
+        <!-- la sesion solo viaja en cookie, nunca en la URL (;jsessionid=...) -->
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ================= FILTROS DE SEGURIDAD ================= -->
+    <!-- Se ejecutan en el orden en que aparecen sus filter-mapping:
+         1) SesionFiltro: ¿inicio sesion?   2) RolFiltro: ¿su rol puede entrar? -->
+    <filter>
+        <filter-name>SesionFiltro</filter-name>
+        <filter-class>com.banco.filtro.SesionFiltro</filter-class>
+    </filter>
+    <filter>
+        <filter-name>RolFiltro</filter-name>
+        <filter-class>com.banco.filtro.RolFiltro</filter-class>
+    </filter>
+
+    <!-- paginas privadas: todo lo que empiece con /admin/, /cajero/ o /cliente/ -->
+    <filter-mapping>
+        <filter-name>SesionFiltro</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/cajero/*</url-pattern>
+        <url-pattern>/cliente/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>RolFiltro</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/cajero/*</url-pattern>
+        <url-pattern>/cliente/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ================= CODIFICACION DE LOS JSP ================= -->
+    <!-- todos los .jsp y .jspf se leen en UTF-8, asi las tildes y la ñ se ven bien
+         (sobre todo en los fragmentos .jspf que se incluyen dentro de otras paginas) -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- ================= PAGINA DE INICIO ================= -->
+    <!-- lo que se abre al entrar a http://localhost:8080/BancoUDBWeb/ -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ================= PAGINAS DE ERROR ================= -->
+    <!-- en lugar de la pagina fea de Tomcat se muestran estas -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/vistas/error/403.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/vistas/error/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/vistas/error/500.jsp</location>
+    </error-page>
+</web-app>

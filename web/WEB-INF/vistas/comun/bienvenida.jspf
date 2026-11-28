@@ -1,0 +1,47 @@
+<%--
+    bienvenida.jspf: tarjeta de bienvenida con el nombre y los datos del usuario.
+    La usan las 3 paginas de inicio (admin, cajero y cliente).
+    Debe incluirse DESPUES de encabezado.jspf porque usa el JavaBean usuarioLogueado.
+
+    No se muestran el codigo de usuario, el rol ni la clave (asi se pidio).
+    Ademas la clave del usuario en sesion siempre esta en null (el UsuarioDAO no la lee).
+--%>
+<%
+    // hora en que inicio sesion (la guardo el LoginServlet en la sesion)
+    String horaIngreso = (String) session.getAttribute("horaIngreso");
+%>
+<section class="tarjeta">
+    <%-- usuarioLogueado.getNombreCompleto() lee el nombre del JavaBean --%>
+    <%-- se limpia con escaparHtml porque son datos que escribio una persona --%>
+    <h1>¡Bienvenido(a), <%= Seguridad.escaparHtml(usuarioLogueado.getNombreCompleto()) %>!</h1>
+    <p class="subtitulo">Inició sesión el <%= Seguridad.escaparHtml(horaIngreso) %></p>
+
+    <h2>Sus datos</h2>
+    <table class="datos">
+        <tr>
+            <th>Nombre completo</th>
+            <td><%= Seguridad.escaparHtml(usuarioLogueado.getNombreCompleto()) %></td>
+        </tr>
+        <tr>
+            <th>DUI</th>
+            <%-- jsp:getProperty: forma de JavaBeans para leer una propiedad (llama a getDui()) --%>
+            <td><jsp:getProperty name="usuarioLogueado" property="dui"/></td>
+        </tr>
+        <tr>
+            <th>Teléfono</th>
+            <td><%= Seguridad.escaparHtml(usuarioLogueado.getTelefono()) %></td>
+        </tr>
+        <tr>
+            <th>Correo electrónico</th>
+            <td><%= Seguridad.escaparHtml(usuarioLogueado.getCorreo()) %></td>
+        </tr>
+        <tr>
+            <th>Dirección</th>
+            <td><%= Seguridad.escaparHtml(usuarioLogueado.getDireccion()) %></td>
+        </tr>
+        <tr>
+            <th>Estado</th>
+            <td><jsp:getProperty name="usuarioLogueado" property="estado"/></td>
+        </tr>
+    </table>
+</section>

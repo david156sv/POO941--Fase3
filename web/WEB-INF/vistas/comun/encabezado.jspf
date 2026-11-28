@@ -1,0 +1,25 @@
+<%--
+    encabezado.jspf: parte de pagina que se repite en todas las paginas privadas.
+    Se incluye con <%@include file="/WEB-INF/vistas/comun/encabezado.jspf"%>
+    (.jspf = "fragmento" de JSP, no se abre solo).
+
+    Aqui se declara el JavaBean del usuario que inicio sesion. El LoginServlet lo
+    guardo en la sesion con el nombre "usuarioLogueado", y jsp:useBean lo toma de ahi.
+    Despues del include, la pagina que lo incluye tambien puede usar la variable usuarioLogueado.
+--%>
+<%@page import="com.banco.util.Seguridad"%>
+<%-- id = nombre del atributo en la sesion, class = clase del JavaBean, scope = donde buscarlo --%>
+<jsp:useBean id="usuarioLogueado" class="com.banco.modelo.Usuario" scope="session"/>
+<header class="encabezado">
+    <div class="marca">
+        Banco UDB
+    </div>
+    <div class="usuario-sesion">
+        <%-- nombre del usuario (limpio con escaparHtml por seguridad) --%>
+        <span><%= Seguridad.escaparHtml(usuarioLogueado.getNombreCompleto()) %></span>
+        <%-- boton para cerrar sesion: formulario POST al LogoutServlet --%>
+        <form action="<%= request.getContextPath() %>/logout" method="post" style="margin:0">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</header>

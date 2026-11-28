@@ -1,0 +1,310 @@
+25-Nov-2026 21:34:20.284 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/9.0.124
+25-Nov-2026 21:34:20.287 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Nov 9 2026 20:35:38 UTC
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     9.0.124.0
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Windows 11
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      10.0
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      amd64
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         C:\Program Files\Apache NetBeans\jdk
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       24.0.2+12
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Azul Systems, Inc.
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:34:20.288 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:34:20.305 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=C:\apache-tomcat-9.0.124\conf\logging.properties
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dsun.io.useCanonCaches=false
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dignore.endorsed.dirs=
+25-Nov-2026 21:34:20.306 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:34:20.307 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:34:20.307 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=C:\apache-tomcat-9.0.124\temp
+25-Nov-2026 21:34:20.334 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Cargada la biblioteca nativa APR de Apache Tomcat [1.3.10] con la versión APR [1.7.6].
+25-Nov-2026 21:34:20.334 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Capacidades APR: IPv6 [true], enviar fichero [true], aceptar filtros [false], aleatorio [true], UDS [true].
+25-Nov-2026 21:34:20.334 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Nov-2026 21:34:20.342 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL inicializado correctamente [OpenSSL 3.5.9 29 Sep 2026]
+25-Nov-2026 21:34:20.632 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8080"]
+
+25-Nov-2026 21:34:20.661 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.load Server initialization in [736] milliseconds
+25-Nov-2026 21:34:20.721 INFORMACIÓN [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+25-Nov-2026 21:34:20.721 INFORMACIÓN [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/9.0.124]
+25-Nov-2026 21:34:20.730 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\docs] de la aplicación web
+25-Nov-2026 21:34:21.049 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\docs] has finished in [316] ms
+25-Nov-2026 21:34:21.050 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\examples] de la aplicación web
+25-Nov-2026 21:34:21.859 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\examples] has finished in [809] ms
+25-Nov-2026 21:34:21.860 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\host-manager] de la aplicación web
+25-Nov-2026 21:34:21.900 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\host-manager] has finished in [40] ms
+25-Nov-2026 21:34:21.900 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\manager] de la aplicación web
+25-Nov-2026 21:34:21.939 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\manager] has finished in [39] ms
+25-Nov-2026 21:34:21.939 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\ROOT] de la aplicación web
+25-Nov-2026 21:34:21.967 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\ROOT] has finished in [27] ms
+25-Nov-2026 21:34:21.976 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+25-Nov-2026 21:34:22.007 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.start Server startup in [1345] milliseconds
+25-Nov-2026 21:34:34.251 ADVERTENCIA [http-nio-8080-exec-8] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:34:40.355 ADVERTENCIA [http-nio-8080-exec-3] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:34:41.017 ADVERTENCIA [http-nio-8080-exec-6] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:34:41.658 ADVERTENCIA [http-nio-8080-exec-2] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:34:42.209 ADVERTENCIA [http-nio-8080-exec-9] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:34:49.852 ADVERTENCIA [http-nio-8080-exec-5] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:35:05.629 INFORMACIÓN [main] org.apache.catalina.core.StandardServer.await Se ha recibido un comando de apagado a través del puerto de apagado. Parando la instancia del Servidor.
+25-Nov-2026 21:35:05.630 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+25-Nov-2026 21:35:05.639 INFORMACIÓN [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+25-Nov-2026 21:35:05.674 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+25-Nov-2026 21:35:05.683 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+25-Nov-2026 21:39:05.067 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/9.0.124
+25-Nov-2026 21:39:05.071 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Nov 9 2026 20:35:38 UTC
+25-Nov-2026 21:39:05.071 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     9.0.124.0
+25-Nov-2026 21:39:05.071 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Windows 11
+25-Nov-2026 21:39:05.071 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      10.0
+25-Nov-2026 21:39:05.071 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      amd64
+25-Nov-2026 21:39:05.072 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         C:\Program Files\Apache NetBeans\jdk
+25-Nov-2026 21:39:05.072 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       24.0.2+12
+25-Nov-2026 21:39:05.072 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Azul Systems, Inc.
+25-Nov-2026 21:39:05.072 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:39:05.072 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=C:\apache-tomcat-9.0.124\conf\logging.properties
+25-Nov-2026 21:39:05.080 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Nov-2026 21:39:05.081 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+25-Nov-2026 21:39:05.081 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Nov-2026 21:39:05.081 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dsun.io.useCanonCaches=false
+25-Nov-2026 21:39:05.081 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dignore.endorsed.dirs=
+25-Nov-2026 21:39:05.081 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:39:05.168 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:39:05.168 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=C:\apache-tomcat-9.0.124\temp
+25-Nov-2026 21:39:05.182 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Cargada la biblioteca nativa APR de Apache Tomcat [1.3.10] con la versión APR [1.7.6].
+25-Nov-2026 21:39:05.183 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Capacidades APR: IPv6 [true], enviar fichero [true], aceptar filtros [false], aleatorio [true], UDS [true].
+25-Nov-2026 21:39:05.183 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Nov-2026 21:39:05.196 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL inicializado correctamente [OpenSSL 3.5.9 29 Sep 2026]
+25-Nov-2026 21:39:05.454 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8084"]
+
+25-Nov-2026 21:39:05.479 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.load Server initialization in [668] milliseconds
+25-Nov-2026 21:39:05.528 INFORMACIÓN [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+25-Nov-2026 21:39:05.528 INFORMACIÓN [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/9.0.124]
+25-Nov-2026 21:39:05.538 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\docs] de la aplicación web
+25-Nov-2026 21:39:05.838 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\docs] has finished in [296] ms
+25-Nov-2026 21:39:05.838 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\examples] de la aplicación web
+25-Nov-2026 21:39:06.262 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\examples] has finished in [424] ms
+25-Nov-2026 21:39:06.263 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\host-manager] de la aplicación web
+25-Nov-2026 21:39:06.308 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\host-manager] has finished in [45] ms
+25-Nov-2026 21:39:06.308 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\manager] de la aplicación web
+25-Nov-2026 21:39:06.362 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\manager] has finished in [54] ms
+25-Nov-2026 21:39:06.363 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\ROOT] de la aplicación web
+25-Nov-2026 21:39:06.393 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\ROOT] has finished in [30] ms
+25-Nov-2026 21:39:06.399 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 21:39:06.425 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.start Server startup in [944] milliseconds
+25-Nov-2026 21:39:13.272 ADVERTENCIA [http-nio-8084-exec-10] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:39:13.850 ADVERTENCIA [http-nio-8084-exec-2] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:39:14.339 ADVERTENCIA [http-nio-8084-exec-4] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:39:14.839 ADVERTENCIA [http-nio-8084-exec-6] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:39:15.689 ADVERTENCIA [http-nio-8084-exec-4] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:39:15.696 ADVERTENCIA [http-nio-8084-exec-9] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:36.912 ADVERTENCIA [http-nio-8084-exec-7] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:37.643 ADVERTENCIA [http-nio-8084-exec-10] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:38.384 ADVERTENCIA [http-nio-8084-exec-2] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:39.171 ADVERTENCIA [http-nio-8084-exec-4] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:39.732 ADVERTENCIA [http-nio-8084-exec-6] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:40.216 ADVERTENCIA [http-nio-8084-exec-7] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:42.013 ADVERTENCIA [http-nio-8084-exec-6] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:40:42.017 ADVERTENCIA [http-nio-8084-exec-10] org.apache.catalina.realm.LockOutRealm.filterLockedAccounts Se ha intentado autenticar al usuario bloqueado [admin]
+25-Nov-2026 21:46:36.740 INFORMACIÓN [Catalina-utility-2] org.apache.catalina.users.MemoryUserDatabase.backgroundProcess Reloading memory user database [UserDatabase] from updated source [file:/C:/apache-tomcat-9.0.124/conf/tomcat-users.xml]
+25-Nov-2026 21:47:46.846 INFORMACIÓN [Catalina-utility-1] org.apache.catalina.users.MemoryUserDatabase.backgroundProcess Reloading memory user database [UserDatabase] from updated source [file:/C:/apache-tomcat-9.0.124/conf/tomcat-users.xml]
+25-Nov-2026 21:48:14.577 INFORMACIÓN [http-nio-8084-exec-6] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 21:48:14.579 ADVERTENCIA [http-nio-8084-exec-6] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 21:48:15.022 INFORMACIÓN [http-nio-8084-exec-6] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+25-Nov-2026 21:48:15.035 INFORMACIÓN [http-nio-8084-exec-6] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [458] ms
+25-Nov-2026 21:48:15.041 INFORMACIÓN [http-nio-8084-exec-8] org.apache.catalina.util.LifecycleBase.start The start() method was called on component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/BancoUDBWeb]] after start() had already been called. The second call will be ignored.
+25-Nov-2026 21:49:07.465 INFORMACIÓN [Catalina-utility-1] org.apache.catalina.startup.HostConfig.undeploy Repliegue (undeploy) de la aplicación web que tiene como trayectoria de contexto [/BancoUDBWeb]
+25-Nov-2026 21:49:07.529 INFORMACIÓN [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 21:49:07.533 ADVERTENCIA [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 21:49:07.542 GRAVE [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployDescriptor Error durante el despliegue del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+	java.lang.IllegalStateException: Error starting child
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:619)
+		at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:588)
+		at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:623)
+		at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:715)
+		at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1862)
+		at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:96)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:124)
+		at org.apache.catalina.startup.HostConfig.deployDescriptors(HostConfig.java:604)
+		at org.apache.catalina.startup.HostConfig.deployApps(HostConfig.java:495)
+		at org.apache.catalina.startup.HostConfig.check(HostConfig.java:1648)
+		at org.apache.catalina.startup.HostConfig.lifecycleEvent(HostConfig.java:329)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:115)
+		at org.apache.catalina.core.ContainerBase.backgroundProcess(ContainerBase.java:989)
+		at org.apache.catalina.core.ContainerBase$ContainerBackgroundProcessor.processChildren(ContainerBase.java:1212)
+		at org.apache.catalina.core.ContainerBase$ContainerBackgroundProcessor.processChildren(ContainerBase.java:1216)
+		at org.apache.catalina.core.ContainerBase$ContainerBackgroundProcessor.run(ContainerBase.java:1189)
+		at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+		at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369)
+		at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:310)
+		at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1095)
+		at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:619)
+		at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:80)
+		at java.base/java.lang.Thread.run(Thread.java:1447)
+	Caused by: org.apache.catalina.LifecycleException: Failed to start component [org.apache.catalina.webresources.StandardRoot@6bca1096]
+		at org.apache.catalina.util.LifecycleBase.handleSubClassException(LifecycleBase.java:410)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:185)
+		at org.apache.catalina.core.StandardContext.resourcesStart(StandardContext.java:4384)
+		at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4506)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:616)
+		... 24 more
+	Caused by: java.lang.IllegalArgumentException: The main resource set specified [C:\Users\omnisport\Documents\NetBeansProjects\BancoUDBWeb\build\web] is not a directory or war file, or is not readable (it does not exist or permissions to access it are missing)
+		at org.apache.catalina.webresources.StandardRoot.createMainResourceSet(StandardRoot.java:828)
+		at org.apache.catalina.webresources.StandardRoot.startInternal(StandardRoot.java:780)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		... 28 more
+25-Nov-2026 21:49:07.672 INFORMACIÓN [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [143] ms
+25-Nov-2026 21:53:59.067 INFORMACIÓN [main] org.apache.catalina.core.StandardServer.await Se ha recibido un comando de apagado a través del puerto de apagado. Parando la instancia del Servidor.
+25-Nov-2026 21:53:59.083 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 21:53:59.109 INFORMACIÓN [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+25-Nov-2026 21:53:59.161 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 21:53:59.190 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 21:54:29.857 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/9.0.124
+25-Nov-2026 21:54:29.860 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Nov 9 2026 20:35:38 UTC
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     9.0.124.0
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Windows 11
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      10.0
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      amd64
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         C:\Program Files\Apache NetBeans\jdk
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       24.0.2+12
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Azul Systems, Inc.
+25-Nov-2026 21:54:29.861 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:54:29.862 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 21:54:29.867 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=C:\apache-tomcat-9.0.124\conf\logging.properties
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dsun.io.useCanonCaches=false
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dignore.endorsed.dirs=
+25-Nov-2026 21:54:29.868 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:54:29.887 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=C:\apache-tomcat-9.0.124
+25-Nov-2026 21:54:29.887 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=C:\apache-tomcat-9.0.124\temp
+25-Nov-2026 21:54:29.897 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Cargada la biblioteca nativa APR de Apache Tomcat [1.3.10] con la versión APR [1.7.6].
+25-Nov-2026 21:54:29.897 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Capacidades APR: IPv6 [true], enviar fichero [true], aceptar filtros [false], aleatorio [true], UDS [true].
+25-Nov-2026 21:54:29.897 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Nov-2026 21:54:29.915 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL inicializado correctamente [OpenSSL 3.5.9 29 Sep 2026]
+25-Nov-2026 21:54:30.179 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8084"]
+
+25-Nov-2026 21:54:30.215 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.load Server initialization in [620] milliseconds
+25-Nov-2026 21:54:30.282 INFORMACIÓN [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+25-Nov-2026 21:54:30.283 INFORMACIÓN [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/9.0.124]
+25-Nov-2026 21:54:30.293 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 21:54:30.311 ADVERTENCIA [main] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 21:54:30.953 INFORMACIÓN [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+25-Nov-2026 21:54:31.032 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [733] ms
+25-Nov-2026 21:54:31.034 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\docs] de la aplicación web
+25-Nov-2026 21:54:31.102 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\docs] has finished in [67] ms
+25-Nov-2026 21:54:31.102 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\examples] de la aplicación web
+25-Nov-2026 21:54:31.596 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\examples] has finished in [494] ms
+25-Nov-2026 21:54:31.596 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\host-manager] de la aplicación web
+25-Nov-2026 21:54:31.668 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\host-manager] has finished in [72] ms
+25-Nov-2026 21:54:31.668 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\manager] de la aplicación web
+25-Nov-2026 21:54:31.708 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\manager] has finished in [40] ms
+25-Nov-2026 21:54:31.708 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\ROOT] de la aplicación web
+25-Nov-2026 21:54:31.740 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\ROOT] has finished in [32] ms
+25-Nov-2026 21:54:31.744 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 21:54:31.787 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.start Server startup in [1569] milliseconds
+25-Nov-2026 21:54:33.797 INFORMACIÓN [http-nio-8084-exec-9] org.apache.catalina.startup.HostConfig.undeploy Repliegue (undeploy) de la aplicación web que tiene como trayectoria de contexto [/BancoUDBWeb]
+25-Nov-2026 21:54:33.813 INFORMACIÓN [http-nio-8084-exec-4] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 21:54:33.815 ADVERTENCIA [http-nio-8084-exec-4] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 21:54:34.076 INFORMACIÓN [http-nio-8084-exec-4] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+25-Nov-2026 21:54:34.079 INFORMACIÓN [http-nio-8084-exec-4] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [266] ms
+25-Nov-2026 21:55:13.472 INFORMACIÓN [http-nio-8084-exec-5] com.banco.controlador.LoginServlet.doPost Inicio de sesion: ADM-0001 - Administrador del Sistema (Administrador)
+25-Nov-2026 21:56:07.699 INFORMACIÓN [http-nio-8084-exec-12] com.banco.controlador.LogoutServlet.cerrarSesion Cierre de sesion: ADM-0001 - Administrador del Sistema (Administrador)
+25-Nov-2026 21:56:30.823 INFORMACIÓN [http-nio-8084-exec-16] com.banco.controlador.LoginServlet.doPost Inicio de sesion: CAJ-0001 - Cajero de Ventanilla (Cajero)
+25-Nov-2026 21:56:40.430 INFORMACIÓN [http-nio-8084-exec-18] com.banco.controlador.LogoutServlet.cerrarSesion Cierre de sesion: CAJ-0001 - Cajero de Ventanilla (Cajero)
+25-Nov-2026 21:56:57.214 INFORMACIÓN [http-nio-8084-exec-13] com.banco.controlador.LoginServlet.doPost Inicio de sesion: CLI-0007 - Orlando Florida Fernandez (Cliente)
+25-Nov-2026 21:57:00.040 INFORMACIÓN [http-nio-8084-exec-15] com.banco.controlador.LogoutServlet.cerrarSesion Cierre de sesion: CLI-0007 - Orlando Florida Fernandez (Cliente)
+25-Nov-2026 21:57:08.931 ADVERTENCIA [http-nio-8084-exec-11] com.banco.controlador.LoginServlet.doPost Intento de login fallido para el correo: wrperez58@gmail.com
+25-Nov-2026 21:57:29.876 INFORMACIÓN [http-nio-8084-exec-20] com.banco.controlador.LoginServlet.doPost Inicio de sesion: CLI-0007 - Orlando Florida Fernandez (Cliente)
+25-Nov-2026 21:57:41.220 INFORMACIÓN [http-nio-8084-exec-13] com.banco.controlador.LogoutServlet.cerrarSesion Cierre de sesion: CLI-0007 - Orlando Florida Fernandez (Cliente)
+25-Nov-2026 22:06:38.293 INFORMACIÓN [main] org.apache.catalina.core.StandardServer.await Se ha recibido un comando de apagado a través del puerto de apagado. Parando la instancia del Servidor.
+25-Nov-2026 22:06:38.321 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:06:38.333 INFORMACIÓN [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+25-Nov-2026 22:06:38.472 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:06:38.480 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:23:24.599 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Nombre de la versión del servidor: Apache Tomcat/9.0.124
+25-Nov-2026 22:23:24.604 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:                      Nov 9 2026 20:35:38 UTC
+25-Nov-2026 22:23:24.604 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Número de versión de servidor:     9.0.124.0
+25-Nov-2026 22:23:24.604 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:                           Windows 11
+25-Nov-2026 22:23:24.604 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Versión de Systema Operativo:      10.0
+25-Nov-2026 22:23:24.605 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Arquitectura:                      amd64
+25-Nov-2026 22:23:24.605 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:                         C:\Program Files\Apache NetBeans\jdk
+25-Nov-2026 22:23:24.605 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:                       24.0.2+12
+25-Nov-2026 22:23:24.606 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Vededor JVM:                       Azul Systems, Inc.
+25-Nov-2026 22:23:24.606 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 22:23:24.607 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:                     C:\apache-tomcat-9.0.124
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.io=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+25-Nov-2026 22:23:24.621 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.config.file=C:\apache-tomcat-9.0.124\conf\logging.properties
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djdk.tls.ephemeralDHKeySize=2048
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dsun.io.useCanonCaches=false
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dignore.endorsed.dirs=
+25-Nov-2026 22:23:24.622 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.base=C:\apache-tomcat-9.0.124
+25-Nov-2026 22:23:24.680 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Dcatalina.home=C:\apache-tomcat-9.0.124
+25-Nov-2026 22:23:24.681 INFORMACIÓN [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument:             -Djava.io.tmpdir=C:\apache-tomcat-9.0.124\temp
+25-Nov-2026 22:23:24.701 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Cargada la biblioteca nativa APR de Apache Tomcat [1.3.10] con la versión APR [1.7.6].
+25-Nov-2026 22:23:24.702 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Capacidades APR: IPv6 [true], enviar fichero [true], aceptar filtros [false], aleatorio [true], UDS [true].
+25-Nov-2026 22:23:24.702 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Nov-2026 22:23:24.740 INFORMACIÓN [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL inicializado correctamente [OpenSSL 3.5.9 29 Sep 2026]
+25-Nov-2026 22:23:25.216 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.init Inicializando el manejador de protocolo ["http-nio-8084"]
+
+25-Nov-2026 22:23:25.257 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.load Server initialization in [1164] milliseconds
+25-Nov-2026 22:23:25.378 INFORMACIÓN [main] org.apache.catalina.core.StandardService.startInternal Arrancando servicio [Catalina]
+25-Nov-2026 22:23:25.378 INFORMACIÓN [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/9.0.124]
+25-Nov-2026 22:23:25.398 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 22:23:25.435 ADVERTENCIA [main] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 22:23:26.490 INFORMACIÓN [main] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+25-Nov-2026 22:23:27.497 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [2.097] ms
+25-Nov-2026 22:23:27.499 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\docs] de la aplicación web
+25-Nov-2026 22:23:27.568 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\docs] has finished in [69] ms
+25-Nov-2026 22:23:27.569 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\examples] de la aplicación web
+25-Nov-2026 22:23:28.107 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\examples] has finished in [538] ms
+25-Nov-2026 22:23:28.108 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\host-manager] de la aplicación web
+25-Nov-2026 22:23:28.169 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\host-manager] has finished in [61] ms
+25-Nov-2026 22:23:28.170 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\manager] de la aplicación web
+25-Nov-2026 22:23:28.240 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\manager] has finished in [70] ms
+25-Nov-2026 22:23:28.241 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Desplegando el directorio [C:\apache-tomcat-9.0.124\webapps\ROOT] de la aplicación web
+25-Nov-2026 22:23:28.280 INFORMACIÓN [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\apache-tomcat-9.0.124\webapps\ROOT] has finished in [40] ms
+25-Nov-2026 22:23:28.286 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:23:28.350 INFORMACIÓN [main] org.apache.catalina.startup.Catalina.start Server startup in [3088] milliseconds
+25-Nov-2026 22:23:30.340 INFORMACIÓN [http-nio-8084-exec-3] org.apache.catalina.startup.HostConfig.undeploy Repliegue (undeploy) de la aplicación web que tiene como trayectoria de contexto [/BancoUDBWeb]
+25-Nov-2026 22:23:30.382 INFORMACIÓN [http-nio-8084-exec-1] org.apache.catalina.startup.HostConfig.deployDescriptor Desplieque del descriptor de configuración [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml]
+25-Nov-2026 22:23:30.384 ADVERTENCIA [http-nio-8084-exec-1] org.apache.catalina.startup.HostConfig.deployDescriptor The path attribute with value [/BancoUDBWeb] in deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has been ignored
+25-Nov-2026 22:23:30.669 INFORMACIÓN [http-nio-8084-exec-1] org.apache.jasper.servlet.TldScanner.scanJars Al menos un JAR, que se ha explorado buscando TLDs, aún no contenía TLDs. Activar historial de depuración para este historiador para una completa lista de los JARs que fueron explorados y de los que nos se halló TLDs. Saltarse JARs no necesarios durante la exploración puede dar lugar a una mejora de tiempo significativa en el arranque y compilación de JSP .
+25-Nov-2026 22:23:31.175 INFORMACIÓN [http-nio-8084-exec-1] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [C:\apache-tomcat-9.0.124\conf\Catalina\localhost\BancoUDBWeb.xml] has finished in [793] ms
+25-Nov-2026 22:42:32.292 INFORMACIÓN [main] org.apache.catalina.core.StandardServer.await Se ha recibido un comando de apagado a través del puerto de apagado. Parando la instancia del Servidor.
+25-Nov-2026 22:42:32.300 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:42:32.307 INFORMACIÓN [main] org.apache.catalina.core.StandardService.stopInternal Parando servicio [Catalina]
+25-Nov-2026 22:42:32.401 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8084"]
+25-Nov-2026 22:42:32.407 INFORMACIÓN [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8084"]

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+    index.html: pagina de entrada del sitio (pagina HTML estatica).
+    Es la que se abre en http://localhost:8080/BancoUDBWeb/ (welcome-file en web.xml).
+    Solo tiene un enlace que lleva al login.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: hace que la pagina se vea bien en celular (responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco UDB - Banca en línea</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <main>
+        <section class="tarjeta caja-login">
+            <h1>Banco UDB</h1>
+            <p>Banca en línea</p>
+            <p>Bienvenido al sistema bancario. Inicie sesión para acceder a las opciones de su rol:
+               <strong>Administrador</strong>, <strong>Cajero</strong> o <strong>Cliente</strong>.</p>
+            <!-- enlace al LoginServlet (/login) -->
+            <a href="login">Iniciar sesión</a>
+        </section>
+    </main>
+</body>
+</html>
