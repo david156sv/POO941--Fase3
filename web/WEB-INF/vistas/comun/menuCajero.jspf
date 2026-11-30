@@ -1,0 +1,24 @@
+<%--
+    menuCajero.jspf: menu de navegacion del portal del Cajero.
+    Se incluye DESPUES de encabezado.jspf en las paginas del rol Cajero.
+    Marca con la clase "activo" la pagina en la que estamos.
+    (Usa los mismos estilos que el menu del cliente: menu-cliente.)
+--%>
+<%
+    // Cuando un servlet hace forward a un JSP, getServletPath() devuelve la ruta del JSP.
+    // La URL que el usuario realmente pidio queda en este atributo.
+    String rutaCajero = (String) request.getAttribute("javax.servlet.forward.servlet_path");
+    if (rutaCajero == null) {
+        rutaCajero = request.getServletPath();
+    }
+%>
+<nav class="menu-cliente">
+    <a href="<%= request.getContextPath() %>/cajero/inicio"
+       class="<%= "/cajero/inicio".equals(rutaCajero) ? "activo" : "" %>">Inicio</a>
+    <a href="<%= request.getContextPath() %>/cajero/deposito"
+       class="<%= "/cajero/deposito".equals(rutaCajero) ? "activo" : "" %>">Depósitos</a>
+    <a href="<%= request.getContextPath() %>/cajero/retiro"
+       class="<%= "/cajero/retiro".equals(rutaCajero) ? "activo" : "" %>">Retiros</a>
+    <a href="<%= request.getContextPath() %>/cajero/transferencia"
+       class="<%= "/cajero/transferencia".equals(rutaCajero) ? "activo" : "" %>">Transferencias</a>
+</nav>

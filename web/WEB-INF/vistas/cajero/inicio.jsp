@@ -17,15 +17,19 @@
     <%-- encabezado con el nombre del usuario y el boton de cerrar sesion --%>
     <%@include file="/WEB-INF/vistas/comun/encabezado.jspf"%>
 
-    <main class="contenedor">
+    <main class="contenedor contenedor-amplio">
+        <%-- menu de navegacion del cajero --%>
+        <%@include file="/WEB-INF/vistas/comun/menuCajero.jspf"%>
+
         <%-- tarjeta de bienvenida con el nombre y los datos del usuario --%>
         <%@include file="/WEB-INF/vistas/comun/bienvenida.jspf"%>
 
         <section class="tarjeta">
             <h2>Opciones disponibles</h2>
             <ul>
-                <li><strong>Depósitos:</strong> Registrar depósitos en ventanilla (próximamente).</li>
-                <li><strong>Retiros:</strong> Registrar retiros en ventanilla (próximamente).</li>
+                <li><strong><a class="enlace" href="<%= request.getContextPath() %>/cajero/deposito">Depósitos</a>:</strong> Registrar depósitos en ventanilla.</li>
+                <li><strong><a class="enlace" href="<%= request.getContextPath() %>/cajero/retiro">Retiros</a>:</strong> Registrar retiros en ventanilla.</li>
+                <li><strong><a class="enlace" href="<%= request.getContextPath() %>/cajero/transferencia">Transferencias</a>:</strong> Transferencias asistidas entre cuentas en ventanilla.</li>
                 <li><strong>Consulta de cuentas:</strong> Consultar saldos de los clientes (próximamente).</li>
             </ul>
         </section>
