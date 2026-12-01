@@ -1,5 +1,3 @@
--- Ejecute con la base existente seleccionada antes de desplegar la versión web.
--- NULL conserva los permisos predeterminados del rol para las cuentas existentes.
 SET @sql_permisos = IF(
     EXISTS (SELECT 1 FROM information_schema.columns
             WHERE table_schema = DATABASE() AND table_name = 'usuario'
