@@ -17,6 +17,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <%@include file="/WEB-INF/vistas/comun/icono.jspf"%>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis cuentas - Banco UDB</title>
@@ -68,7 +69,9 @@
                     <th>Saldo</th>
                     <th>Apertura</th>
                     <th>Estado</th>
-                    <th>Acciones</th>
+                    <% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_MOVIMIENTOS)) { %>
+                        <th>Acciones</th>
+                    <% } %>
                 </tr>
             </thead>
             <tbody>
@@ -81,18 +84,22 @@
                     <td data-label="Estado">
                         <span class="badge <%= c.getClaseEstado() %>"><%= c.getEstado() %></span>
                     </td>
+                    <% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_MOVIMIENTOS)) { %>
                     <td data-label="Acciones">
                         <a class="enlace" href="<%= request.getContextPath() %>/cliente/movimientos?cuenta=<%= c.getNumeroCuenta() %>">Ver movimientos</a>
                     </td>
+                    <% } %>
                 </tr>
             <% } %>
             </tbody>
         </table>
     </div>
+    <% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_TRANSFERENCIA)) { %>
     <p class="subtitulo">Solo las cuentas <strong>Activas</strong> pueden enviar o recibir transferencias.</p>
     <div class="acciones">
         <a class="boton" href="<%= request.getContextPath() %>/cliente/transferencia">Hacer una transferencia</a>
     </div>
+    <% } %>
     <% } %>
 </section>
 </main>

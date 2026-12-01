@@ -25,6 +25,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <%@include file="/WEB-INF/vistas/comun/icono.jspf"%>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transferencias - Banco UDB</title>
@@ -52,7 +53,9 @@
     <% if (sinCuentas) { %>
         <div class="alerta alerta-error">
             No tiene cuentas <strong>Activas</strong> para transferir.
-            Consulte el estado de sus cuentas en <a class="enlace" href="<%= request.getContextPath() %>/cliente/cuentas">Mis cuentas</a>.
+            <% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_CUENTAS)) { %>
+                Consulte el estado de sus cuentas en <a class="enlace" href="<%= request.getContextPath() %>/cliente/cuentas">Mis cuentas</a>.
+            <% } %>
         </div>
     <% } else { %>
 
@@ -100,7 +103,8 @@
 
         <div class="acciones">
             <button type="submit">Transferir</button>
-            <a class="boton boton-claro" href="<%= request.getContextPath() %>/cliente/cuentas">Cancelar</a>
+            <a class="boton boton-claro" href="<%= request.getContextPath() + (accesoPortal.puedeVer(PaginaPortal.CLIENTE_CUENTAS)
+                    ? PaginaPortal.CLIENTE_CUENTAS.getRuta() : PaginaPortal.CLIENTE_INICIO.getRuta()) %>">Cancelar</a>
         </div>
     </form>
 

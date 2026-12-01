@@ -1,18 +1,13 @@
-<%--
-    menu.jspf: menu de navegacion del portal del cliente.
-    Se incluye DESPUES de encabezado.jspf en todas las paginas del rol Cliente.
-    Marca con la clase "activo" la pagina en la que estamos.
---%>
+<%@page import="com.banco.modelo.PaginaPortal,com.banco.util.SesionUtil"%>
 <%
-    String rutaActual = request.getServletPath();
+    String rutaMenu = (String) request.getAttribute(javax.servlet.RequestDispatcher.FORWARD_SERVLET_PATH);
+    com.banco.modelo.Usuario accesoPortal = SesionUtil.accesoActual(request);
 %>
-<nav class="menu-cliente">
-    <a href="<%= request.getContextPath() %>/cliente/inicio"
-       class="<%= "/cliente/inicio".equals(rutaActual) ? "activo" : "" %>">Inicio</a>
-    <a href="<%= request.getContextPath() %>/cliente/cuentas"
-       class="<%= "/cliente/cuentas".equals(rutaActual) ? "activo" : "" %>">Mis cuentas</a>
-    <a href="<%= request.getContextPath() %>/cliente/movimientos"
-       class="<%= "/cliente/movimientos".equals(rutaActual) ? "activo" : "" %>">Historial</a>
-    <a href="<%= request.getContextPath() %>/cliente/transferencia"
-       class="<%= "/cliente/transferencia".equals(rutaActual) ? "activo" : "" %>">Transferencias</a>
+<nav class="menu-cliente" aria-label="Navegación del portal">
+    <% for (PaginaPortal pagina : PaginaPortal.para(accesoPortal.getRol())) {
+        if (accesoPortal.puedeVer(pagina)) { %>
+        <a href="<%= request.getContextPath() + pagina.getRuta() %>" <%= pagina.getRuta().equals(rutaMenu)
+                ? "class=\"activo\" aria-current=\"page\"" : "" %>><%= pagina.getEtiqueta() %></a>
+    <%  }
+    } %>
 </nav>

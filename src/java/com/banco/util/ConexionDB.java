@@ -26,11 +26,11 @@ public class ConexionDB {
     private static final Logger log = ControlLog.getLog(ConexionDB.class);
 
     // datos del servidor de MySQL (los mismos de XAMPP)
-    private static final String HOST     = "localhost";   // la base esta en la misma PC
-    private static final String PUERTO   = "3306";        // puerto normal de MySQL
-    private static final String BASE     = "banco_udb";   // nombre de la base de datos
-    private static final String USUARIO  = "root";        // usuario de MySQL
-    private static final String PASSWORD = "";            // en XAMPP root no tiene clave
+    private static final String HOST     = System.getenv().getOrDefault("BANCO_DB_HOST", "localhost");   // la base esta en la misma PC
+    private static final String PUERTO   = System.getenv().getOrDefault("BANCO_DB_PUERTO", "3306");        // puerto normal de MySQL
+    private static final String BASE     = System.getenv().getOrDefault("BANCO_DB_BASE", "banco_udb");   // nombre de la base de datos
+    private static final String USUARIO  = System.getenv().getOrDefault("BANCO_DB_USUARIO", "root");        // usuario de MySQL
+    private static final String PASSWORD = System.getenv().getOrDefault("BANCO_DB_PASSWORD", "");            // en XAMPP root no tiene clave
 
     // URL de conexion JDBC armada con los datos de arriba
     // useSSL=false -> no usar SSL en local, serverTimezone=UTC -> zona horaria,

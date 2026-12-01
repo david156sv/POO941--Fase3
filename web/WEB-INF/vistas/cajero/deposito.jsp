@@ -22,6 +22,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <%@include file="/WEB-INF/vistas/comun/icono.jspf"%>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Depósitos - Banco UDB</title>
@@ -30,7 +31,7 @@
 <body>
 <%@include file="/WEB-INF/vistas/comun/encabezado.jspf"%>
 <main class="contenedor contenedor-amplio">
-<%@include file="/WEB-INF/vistas/comun/menuCajero.jspf"%>
+<%@include file="/WEB-INF/vistas/comun/menu.jspf"%>
 
 <section class="tarjeta">
     <h1>Depósito en ventanilla</h1>

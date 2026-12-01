@@ -4,6 +4,7 @@ import com.banco.dao.CuentaDAO;
 import com.banco.dao.MovimientoDAO;
 import com.banco.modelo.Cuenta;
 import com.banco.modelo.Movimiento;
+import com.banco.modelo.PaginaPortal;
 import com.banco.modelo.ResumenCuentas;
 import com.banco.modelo.Usuario;
 import com.banco.util.MensajesFlash;
@@ -50,14 +51,18 @@ public class ClienteServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Usuario u = SesionUtil.usuarioActual(request);
+        Usuario u = SesionUtil.accesoActual(request);
         MensajesFlash.leer(request);
 
         List<Cuenta> cuentas = new ArrayList<>();
         List<Movimiento> ultimos = new ArrayList<>();
         try {
-            cuentas = cuentaDAO.listarPorUsuario(u.getIdUsuario());
-            ultimos = movimientoDAO.listarUltimosPorUsuario(u.getIdUsuario(), ULTIMOS);
+            if (u.puedeVer(PaginaPortal.CLIENTE_CUENTAS)) {
+                cuentas = cuentaDAO.listarPorUsuario(u.getIdUsuario());
+            }
+            if (u.puedeVer(PaginaPortal.CLIENTE_MOVIMIENTOS)) {
+                ultimos = movimientoDAO.listarUltimosPorUsuario(u.getIdUsuario(), ULTIMOS);
+            }
         } catch (SQLException e) {
             log.error("Error al cargar el resumen del usuario " + u.getIdUsuario(), e);
             request.setAttribute("error", "No se pudo cargar su resumen. Intente más tarde.");

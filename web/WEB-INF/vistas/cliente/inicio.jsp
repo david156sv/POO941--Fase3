@@ -5,17 +5,16 @@
 --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
-<%@page import="com.banco.modelo.Cuenta"%>
 <%@page import="com.banco.modelo.Movimiento"%>
 <%@page import="com.banco.util.Seguridad"%>
 <%
-    List<Cuenta> cuentas = (List<Cuenta>) request.getAttribute("cuentas");
     List<Movimiento> ultimos = (List<Movimiento>) request.getAttribute("ultimosMovimientos");
     String error = (String) request.getAttribute("error");
 %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <%@include file="/WEB-INF/vistas/comun/icono.jspf"%>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio - Banco UDB</title>
@@ -31,6 +30,7 @@
     <div class="alerta alerta-error"><%= Seguridad.escaparHtml(error) %></div>
 <% } %>
 
+<% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_CUENTAS)) { %>
 <section class="tarjeta">
     <h2>Resumen de su banca en línea</h2>
     <jsp:useBean id="resumen" class="com.banco.modelo.ResumenCuentas" scope="request"/>
@@ -49,17 +49,10 @@
         </div>
     </div>
 
-    <h2>Opciones disponibles</h2>
-    <ul class="lista-opciones">
-        <li><a class="enlace" href="<%= request.getContextPath() %>/cliente/cuentas">Mis cuentas</a>
-            — consulta de saldos y estado de cada cuenta.</li>
-        <li><a class="enlace" href="<%= request.getContextPath() %>/cliente/movimientos">Historial de movimientos</a>
-            — depósitos, retiros y transferencias, con filtro por cuenta y tipo.</li>
-        <li><a class="enlace" href="<%= request.getContextPath() %>/cliente/transferencia">Transferencias</a>
-            — entre sus cuentas o a otro cliente del banco.</li>
-    </ul>
 </section>
+<% } %>
 
+<% if (accesoPortal.puedeVer(PaginaPortal.CLIENTE_MOVIMIENTOS)) { %>
 <section class="tarjeta">
     <h2>Sus últimos movimientos</h2>
     <% if (ultimos == null || ultimos.isEmpty()) { %>
@@ -88,6 +81,7 @@
     </div>
     <% } %>
 </section>
+<% } %>
 </main>
 <p class="pie">Banco UDB &copy; 2026 - Su sesión se cierra sola después de 15 minutos sin actividad.</p>
 </body>

@@ -1,0 +1,52 @@
+<%@page import="com.banco.modelo.EstadoUsuario,com.banco.modelo.Rol"%>
+<div class="form-grid">
+    <% if (elegirRol) { %>
+    <div class="campo">
+        <label for="rol">Rol</label>
+        <select id="rol" name="rol" required>
+            <option value="">Seleccione un rol</option>
+            <% for (Rol rol : Rol.values()) { %>
+                <option value="<%= rol.name() %>"><%= rol %></option>
+            <% } %>
+        </select>
+    </div>
+    <% } %>
+    <div class="campo">
+        <label for="codigo">Código</label>
+        <input id="codigo" name="codigo" required maxlength="10" value="<%= Seguridad.escaparHtml(datosFormulario.getCodigoUsuario()) %>">
+    </div>
+    <div class="campo">
+        <label for="dui">DUI</label>
+        <input id="dui" name="dui" required pattern="[0-9]{8}-[0-9]" maxlength="10" placeholder="12345678-9" value="<%= Seguridad.escaparHtml(datosFormulario.getDui()) %>">
+    </div>
+    <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" required maxlength="100" value="<%= Seguridad.escaparHtml(datosFormulario.getNombreCompleto()) %>">
+    </div>
+    <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" required type="email" maxlength="100" value="<%= Seguridad.escaparHtml(datosFormulario.getCorreo()) %>">
+    </div>
+    <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" maxlength="15" value="<%= Seguridad.escaparHtml(datosFormulario.getTelefono()) %>">
+    </div>
+    <div class="campo">
+        <label for="direccion">Dirección</label>
+        <input id="direccion" name="direccion" maxlength="200" value="<%= Seguridad.escaparHtml(datosFormulario.getDireccion()) %>">
+    </div>
+    <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" required>
+        <% for (EstadoUsuario estado : EstadoUsuario.values()) { %>
+            <option value="<%= estado.name() %>" <%= estado == datosFormulario.getEstado() ? "selected" : "" %>><%= estado %></option>
+        <% } %>
+        </select>
+    </div>
+    <% if (mostrarClave) { %>
+    <div class="campo">
+        <label for="clave">Contraseña inicial</label>
+        <input id="clave" name="clave" type="password" required minlength="8" maxlength="100" autocomplete="new-password">
+    </div>
+    <% } %>
+</div>

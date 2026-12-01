@@ -10,14 +10,16 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.Logger;
 
 /**
  * DAO (Data Access Object) de la tabla usuario.
  * Aqui va todo el SQL de usuarios; los servlets nunca escriben SQL.
  *
- * Es la version web del ClienteDAO de escritorio, pero solo con lo que necesita
- * la Persona 1 (iniciar sesion).
+ * Reutiliza el modelo de clientes del sistema de escritorio.
  *
  * @author Equipo POO941
  */
@@ -28,12 +30,103 @@ public class UsuarioDAO {
     // columnas que leemos: datos del usuario + el nombre del rol (JOIN con la tabla rol)
     // OJO: la columna clave NO se lee en el SELECT, solo se compara en el WHERE
     //      (asi la contraseña de la BD nunca llega al JavaBean que se guarda en la sesion)
-    private static final String SQL_LOGIN =
+    private static final String SQL_USUARIOS =
             "SELECT u.id_usuario, u.codigo_usuario, u.dui, u.nombre_completo, u.telefono, "
-          + "       u.correo, u.direccion, u.estado, r.rol "
+          + "       u.correo, u.direccion, u.estado, u.permisos_paginas, r.rol "
           + "FROM usuario u "
-          + "INNER JOIN rol r ON r.id_rol = u.id_rol "      // une el usuario con su rol
-          + "WHERE u.correo = ? AND u.clave = ?";           // ? = parametros (evitan SQL injection)
+          + "INNER JOIN rol r ON r.id_rol = u.id_rol ";
+    private static final String SQL_LOGIN = SQL_USUARIOS + "WHERE u.correo = ? AND u.clave = ?";
+
+    public List<Usuario> listarClientes() throws SQLException {
+        return listar("WHERE r.rol = 'Cliente' ");
+    }
+
+    public List<Usuario> listarUsuarios() throws SQLException {
+        return listar("");
+    }
+
+    private List<Usuario> listar(String filtro) throws SQLException {
+        String sql = SQL_USUARIOS + filtro + "ORDER BY u.nombre_completo, u.id_usuario";
+        List<Usuario> usuarios = new ArrayList<>();
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                usuarios.add(mapear(rs));
+            }
+        }
+        return usuarios;
+    }
+
+    public Usuario obtenerPorId(int idUsuario) throws SQLException {
+        String sql = SQL_USUARIOS + "WHERE u.id_usuario = ?";
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapear(rs) : null;
+            }
+        }
+    }
+
+    public boolean guardarPermisos(int idUsuario, Rol rol, Integer permisos) throws SQLException {
+        String sql = "UPDATE usuario u INNER JOIN rol r ON r.id_rol = u.id_rol "
+                + "SET u.permisos_paginas = ? WHERE u.id_usuario = ? AND r.rol = ?";
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setObject(1, permisos, java.sql.Types.INTEGER);
+            ps.setInt(2, idUsuario);
+            ps.setString(3, rol.getEtiqueta());
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    public int registrarUsuario(Usuario usuario) throws SQLException {
+        return registrarUsuario(usuario, usuario.getRol());
+    }
+
+    private int registrarUsuario(Usuario usuario, Rol rol) throws SQLException {
+        String sql = "INSERT INTO usuario (codigo_usuario, dui, nombre_completo, telefono, correo, direccion, estado, clave, id_rol) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, (SELECT id_rol FROM rol WHERE rol = ?))";
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            cargarDatosUsuario(ps, usuario);
+            ps.setString(8, Seguridad.cifrarClave(usuario.getClave()));
+            ps.setString(9, rol.getEtiqueta());
+            ps.executeUpdate();
+            try (ResultSet claves = ps.getGeneratedKeys()) {
+                if (claves.next()) {
+                    return claves.getInt(1);
+                }
+            }
+            throw new SQLException("No se obtuvo el identificador del usuario registrado.");
+        }
+    }
+
+    public boolean guardarCliente(Usuario cliente) throws SQLException {
+        if (cliente.getIdUsuario() == 0) {
+            return registrarUsuario(cliente, Rol.CLIENTE) > 0;
+        }
+        String sql = "UPDATE usuario u INNER JOIN rol r ON r.id_rol = u.id_rol "
+                + "SET u.codigo_usuario = ?, u.dui = ?, u.nombre_completo = ?, u.telefono = ?, "
+                + "u.correo = ?, u.direccion = ?, u.estado = ? WHERE u.id_usuario = ? AND r.rol = 'Cliente'";
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            cargarDatosUsuario(ps, cliente);
+            ps.setInt(8, cliente.getIdUsuario());
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    private void cargarDatosUsuario(PreparedStatement ps, Usuario usuario) throws SQLException {
+        ps.setString(1, usuario.getCodigoUsuario());
+        ps.setString(2, usuario.getDui());
+        ps.setString(3, usuario.getNombreCompleto());
+        ps.setString(4, usuario.getTelefono());
+        ps.setString(5, usuario.getCorreo());
+        ps.setString(6, usuario.getDireccion());
+        ps.setString(7, usuario.getEstado().getEtiqueta());
+    }
 
     /**
      * Busca un usuario con ese correo y esa clave.
@@ -88,6 +181,7 @@ public class UsuarioDAO {
         // los textos de la BD se convierten en los enums
         u.setEstado(EstadoUsuario.desdeEtiqueta(rs.getString("estado")));
         u.setRol(Rol.desdeEtiqueta(rs.getString("rol")));
+        u.setPermisosPaginas(rs.getObject("permisos_paginas", Integer.class));
         return u;
     }
 }

@@ -1,5 +1,8 @@
 package com.banco.filtro;
 
+import com.banco.dao.UsuarioDAO;
+import com.banco.modelo.EstadoUsuario;
+import com.banco.modelo.PaginaPortal;
 import com.banco.modelo.Rol;
 import com.banco.modelo.Usuario;
 import com.banco.util.SesionUtil;
@@ -12,6 +15,7 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.SQLException;
 import org.apache.logging.log4j.Logger;
 
 /**
@@ -33,6 +37,7 @@ import org.apache.logging.log4j.Logger;
 public class RolFiltro implements Filter {
 
     private static final Logger log = ControlLog.getLog(RolFiltro.class);
+    private final UsuarioDAO usuarios = new UsuarioDAO();
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
@@ -58,6 +63,37 @@ public class RolFiltro implements Filter {
             return;   // no seguimos
         }
 
+        Usuario acceso;
+        try {
+            acceso = usuarios.obtenerPorId(usuario.getIdUsuario());
+        } catch (SQLException e) {
+            throw new ServletException("No se pudo verificar el acceso al portal.", e);
+        }
+        if (acceso == null || acceso.getEstado() != EstadoUsuario.ACTIVO || acceso.getRol() != rolNecesario) {
+            javax.servlet.http.HttpSession sesion = request.getSession(false);
+            if (sesion != null) {
+                sesion.invalidate();
+            }
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+
+        boolean permitido;
+        if ("/cajero/cuenta".equals(ruta)) {
+            // Los formularios de ventanilla comparten la consulta que usa su JavaScript.
+            permitido = acceso.puedeVer(PaginaPortal.CAJERO_DEPOSITO)
+                    || acceso.puedeVer(PaginaPortal.CAJERO_RETIRO)
+                    || acceso.puedeVer(PaginaPortal.CAJERO_TRANSFERENCIA);
+        } else {
+            permitido = PaginaPortal.para(rolNecesario).stream()
+                    .anyMatch(pagina -> pagina.getRuta().equals(ruta) && acceso.puedeVer(pagina));
+        }
+        if (!permitido) {
+            log.warn("Acceso a página denegado a {} en {}", acceso.getCodigoUsuario(), ruta);
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+        request.setAttribute(SesionUtil.ACCESO_PORTAL, acceso);
         log.debug("Rol " + usuario.getRol() + " autorizado para " + ruta);
         // el rol es correcto: dejamos pasar
         chain.doFilter(request, response);

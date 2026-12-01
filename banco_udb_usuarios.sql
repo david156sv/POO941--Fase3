@@ -84,7 +84,8 @@ CREATE TABLE `usuario` (
   `clave` char(64) NOT NULL COMMENT 'Contraseña del usuario cifrada con SHA-256 (64 caracteres hexadecimales)',
   `direccion` varchar(200) DEFAULT NULL,
   `estado` enum('Activo','Inactivo','Bloqueado') NOT NULL DEFAULT 'Activo',
-  `id_rol` int(11) NOT NULL DEFAULT 3
+  `id_rol` int(11) NOT NULL DEFAULT 3,
+  `permisos_paginas` int unsigned DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -117,7 +118,7 @@ CREATE TABLE `cuenta_bancaria` (
   `id_usuario` int(11) NOT NULL,
   `tipo_cuenta` enum('Ahorro','Corriente') NOT NULL DEFAULT 'Ahorro',
   `saldo` decimal(12,2) NOT NULL DEFAULT 0.00,
-  `fecha_apertura` date NOT NULL DEFAULT curdate(),
+  `fecha_apertura` date NOT NULL DEFAULT (CURRENT_DATE),
   `estado` enum('Activa','Inactiva','Bloqueada') NOT NULL DEFAULT 'Activa'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

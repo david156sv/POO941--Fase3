@@ -13,6 +13,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <%@include file="/WEB-INF/vistas/comun/icono.jspf"%>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página no encontrada - Banco UDB</title>

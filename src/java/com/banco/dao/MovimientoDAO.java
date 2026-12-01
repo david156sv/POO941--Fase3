@@ -1,6 +1,7 @@
 package com.banco.dao;
 
 import com.banco.modelo.Movimiento;
+import com.banco.modelo.TotalesMovimientos;
 import com.banco.modelo.TipoMovimiento;
 import com.banco.util.ConexionDB;
 import com.banco.util.log.ControlLog;
@@ -41,6 +42,38 @@ public class MovimientoDAO {
 
     private static final String SQL_ULTIMOS =
             "SELECT " + COLUMNAS + DESDE + "WHERE c.id_usuario = ?" + ORDEN + " LIMIT ?";
+
+    public List<Movimiento> listarGenerales() throws SQLException {
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement("SELECT " + COLUMNAS + DESDE + ORDEN);
+             ResultSet rs = ps.executeQuery()) {
+            return leer(rs);
+        }
+    }
+
+    public TotalesMovimientos consultarTotales() throws SQLException {
+        String sql = "SELECT "
+                + "COALESCE(SUM(CASE WHEN tipo_movimiento = ? THEN monto END), 0.00) AS depositado, "
+                + "COALESCE(SUM(CASE WHEN tipo_movimiento = ? THEN monto END), 0.00) AS retirado, "
+                + "COALESCE(SUM(CASE WHEN tipo_movimiento = ? AND LTRIM(descripcion) LIKE ? THEN monto END), 0.00) AS transferido "
+                + "FROM movimiento";
+        try (Connection con = ConexionDB.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, TipoMovimiento.DEPOSITO.getEtiqueta());
+            ps.setString(2, TipoMovimiento.RETIRO.getEtiqueta());
+            ps.setString(3, TipoMovimiento.TRANSFERENCIA.getEtiqueta());
+            // Una transferencia registra una salida y una entrada. Solo se suma la salida.
+            ps.setString(4, Movimiento.PREFIJO_ENVIADA + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                TotalesMovimientos totales = new TotalesMovimientos();
+                totales.setDepositado(rs.getBigDecimal("depositado"));
+                totales.setRetirado(rs.getBigDecimal("retirado"));
+                totales.setTransferido(rs.getBigDecimal("transferido"));
+                return totales;
+            }
+        }
+    }
 
     public int insertar(Connection con, Movimiento m) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement(SQL_INSERT, Statement.RETURN_GENERATED_KEYS)) {

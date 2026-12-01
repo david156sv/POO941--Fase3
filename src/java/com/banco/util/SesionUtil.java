@@ -21,8 +21,13 @@ public class SesionUtil {
 
     // nombre con el que se guarda la hora en que inicio sesion
     public static final String HORA_INGRESO = "horaIngreso";
+    public static final String ACCESO_PORTAL = "accesoPortal";
 
     private SesionUtil() {
+    }
+
+    public static Usuario accesoActual(HttpServletRequest request) {
+        return (Usuario) request.getAttribute(ACCESO_PORTAL);
     }
 
     /**

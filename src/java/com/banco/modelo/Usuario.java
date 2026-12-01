@@ -24,6 +24,21 @@ import java.io.Serializable;
  */
 public class Usuario implements Serializable {
 
+    private Integer permisosPaginas;
+
+    public Integer getPermisosPaginas() {
+        return permisosPaginas;
+    }
+
+    public void setPermisosPaginas(Integer permisosPaginas) {
+        this.permisosPaginas = permisosPaginas;
+    }
+
+    public boolean puedeVer(PaginaPortal pagina) {
+        return getRol() == pagina.getRol() && (!pagina.isConfigurable() || permisosPaginas == null
+                || (permisosPaginas & pagina.getBit()) != 0);
+    }
+
     // numero de version para la serializacion (lo pide Serializable)
     private static final long serialVersionUID = 1L;
 

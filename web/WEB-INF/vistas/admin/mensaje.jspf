@@ -1,0 +1,7 @@
+<% if (request.getAttribute("mensaje") != null) {
+    boolean exito = "ok".equals(request.getAttribute("tipoMensaje"));
+%>
+<div class="alerta <%= exito ? "alerta-ok" : "alerta-error" %>" role="<%= exito ? "status" : "alert" %>">
+    <%= Seguridad.escaparHtml((String) request.getAttribute("mensaje")) %>
+</div>
+<% } %>
