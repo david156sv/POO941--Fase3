@@ -83,4 +83,14 @@
         <error-code>500</error-code>
         <location>/WEB-INF/vistas/error/500.jsp</location>
     </error-page>
+    
+    <!--  POOL DE CONEXIONES  =-->
+    <resource-ref>
+        <description>Pool de conexiones MySQL del Banco UDB</description>
+        <res-ref-name>jdbc/BancoUDB</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+        <res-sharing-scope>Shareable</res-sharing-scope>
+    </resource-ref>
+    
 </web-app>

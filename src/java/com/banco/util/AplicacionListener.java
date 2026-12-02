@@ -33,37 +33,43 @@ public class AplicacionListener implements ServletContextListener {
 
     private static final Logger log = ControlLog.getLog(AplicacionListener.class);
 
-    @Override
+ @Override
     public void contextInitialized(ServletContextEvent sce) {
-        // primera linea del log cada vez que arranca la aplicacion
         ControlLog.iniciar();
         log.info("Aplicacion desplegada en: " + sce.getServletContext().getContextPath());
         log.debug("Servidor: " + sce.getServletContext().getServerInfo());
+
+        // Dejar en evidencia en el log del modo de persistencia y de la BD.
+        // Sirve como comprobante de despliegue en la documentacion.
+        log.info("Persistencia: " + ConexionDB.diagnostico());
     }
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
         log.info("Deteniendo la aplicacion " + sce.getServletContext().getContextPath());
 
-        // 1) quitamos del DriverManager los drivers que cargo esta aplicacion
-        ClassLoader miCargador = Thread.currentThread().getContextClassLoader();
-        Enumeration<Driver> drivers = DriverManager.getDrivers();
-        while (drivers.hasMoreElements()) {
-            Driver driver = drivers.nextElement();
-            if (driver.getClass().getClassLoader() == miCargador) {
-                try {
-                    DriverManager.deregisterDriver(driver);
-                    log.debug("Driver quitado: " + driver.getClass().getName());
-                } catch (SQLException e) {
-                    log.error("No se pudo quitar el driver " + driver, e);
+        // Con pool JNDI, Tomcat es dueno del DataSource y lo cierra solo
+        // (closeMethod="close" en context.xml). Sin pool, la limpieza es nuestra.
+        if (!ConexionDB.usaPool()) {
+            ClassLoader miCargador = Thread.currentThread().getContextClassLoader();
+            Enumeration<Driver> drivers = DriverManager.getDrivers();
+            while (drivers.hasMoreElements()) {
+                Driver driver = drivers.nextElement();
+                if (driver.getClass().getClassLoader() == miCargador) {
+                    try {
+                        DriverManager.deregisterDriver(driver);
+                        log.debug("Driver quitado: " + driver.getClass().getName());
+                    } catch (SQLException e) {
+                        log.error("No se pudo quitar el driver " + driver, e);
+                    }
                 }
             }
+            AbandonedConnectionCleanupThread.checkedShutdown();
+            log.debug("Hilo de limpieza del driver de MySQL detenido");
+        } else {
+            log.debug("Pool JNDI activo: Tomcat se encarga de cerrar el DataSource");
         }
-        // 2) detenemos el hilo de limpieza del driver de MySQL
-        AbandonedConnectionCleanupThread.checkedShutdown();
-        log.debug("Hilo de limpieza del driver de MySQL detenido");
 
-        // 3) al final cerramos log4j (despues de esto ya no se puede escribir en el log)
-        ControlLog.cerrar();
+        ControlLog.cerrar(); 
     }
 }

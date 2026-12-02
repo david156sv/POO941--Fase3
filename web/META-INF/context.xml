@@ -1,4 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Configuracion de Tomcat para este proyecto: path = nombre en la URL -->
-<!-- http://localhost:8080/BancoUDBWeb -->
-<Context path="/BancoUDBWeb"/>
+<!--
+    Configuracion de Tomcat para este proyecto.
+    path = nombre en la URL cuando NetBeans despliega desde el IDE:
+           http://localhost:8080/BancoUDBWeb
+    Al desplegar el .war en webapps, Tomcat toma el nombre del archivo.
+
+    POOL DE CONEXIONES (Persona 5 - Fase 3):
+    DataSource con nombre JNDI "jdbc/BancoUDB". ConexionDB lo busca con
+    InitialContext; Tomcat mantiene las conexiones abiertas y las reutiliza.
+    Al estar en META-INF, esta configuracion VIAJA DENTRO DEL .WAR.
+
+    OJO: en XML el caracter & se escribe &amp; (por eso la URL se ve asi).
+-->
+<Context path="/BancoUDBWeb">
+
+    <Resource name="jdbc/BancoUDB"
+              auth="Container"
+              type="javax.sql.DataSource"
+              factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://localhost:3306/banco_udb?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8"
+              username="root"
+              password=""
+
+              initialSize="3"
+              maxActive="20"
+              maxIdle="5"
+              minIdle="2"
+              maxWait="10000"
+
+              validationQuery="SELECT 1"
+              testOnBorrow="true"
+              testWhileIdle="true"
+              timeBetweenEvictionRunsMillis="30000"
+              minEvictableIdleTimeMillis="60000"
+
+              removeAbandoned="true"
+              removeAbandonedTimeout="120"
+              logAbandoned="true"
+
+              closeMethod="close" />
+
+</Context>

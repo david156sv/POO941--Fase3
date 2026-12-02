@@ -1,69 +1,135 @@
 package com.banco.util;
 
-// Clases de JDBC (vienen con Java) para conectarnos a MySQL
+import com.banco.util.log.ControlLog;
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-// clases para el log (Log4j)
-import com.banco.util.log.ControlLog;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Clase para conectarse a la base de datos banco_udb de MySQL (XAMPP).
+ * Capa de acceso a MySQL del sistema web.
  *
- * Es la misma clase ConexionDB del proyecto de escritorio, copiada para la web.
- * Cada vez que un DAO necesita la base de datos llama a ConexionDB.getConexion()
- * y al terminar la conexion se cierra sola con try-with-resources.
+ * MODO 1 - POOL JNDI (el normal dentro de Tomcat):
+ *   Busca el DataSource "java:comp/env/jdbc/BancoUDB" declarado en
+ *   META-INF/context.xml. Tomcat mantiene conexiones abiertas y las reutiliza:
+ *     - abrir una conexion (TCP + autenticacion) cuesta tiempo; con pool se
+ *       reutiliza y la pagina responde mas rapido;
+ *     - maxActive limita las conexiones y no se agota MySQL;
+ *     - testOnBorrow descarta las conexiones que MySQL cerro por inactividad.
  *
- * El driver de MySQL (mysql-connector-j-26.7.0.jar) esta en la carpeta lib del
- * proyecto y NetBeans lo copia a WEB-INF/lib dentro del .war, asi Tomcat lo encuentra.
+ * MODO 2 - RESPALDO con DriverManager:
+ *   Si el pool no esta declarado o no logra entregar una conexion, se abre una
+ *   conexion directa. El sistema NUNCA queda inutilizable por un problema de
+ *   configuracion del pool (degradacion controlada, queda registrada en el log).
  *
- * @author Equipo POO941
+ * IMPORTANTE: quien llama DEBE cerrar la conexion (try-with-resources).
+ * Con pool, close() no la destruye: la DEVUELVE al pool.
  */
 public class ConexionDB {
 
-    // logger de Log4j: los mensajes van a registroslog.log y al Output de NetBeans
     private static final Logger log = ControlLog.getLog(ConexionDB.class);
 
-    // datos del servidor de MySQL (los mismos de XAMPP)
-    private static final String HOST     = System.getenv().getOrDefault("BANCO_DB_HOST", "localhost");   // la base esta en la misma PC
-    private static final String PUERTO   = System.getenv().getOrDefault("BANCO_DB_PUERTO", "3306");        // puerto normal de MySQL
-    private static final String BASE     = System.getenv().getOrDefault("BANCO_DB_BASE", "banco_udb");   // nombre de la base de datos
-    private static final String USUARIO  = System.getenv().getOrDefault("BANCO_DB_USUARIO", "root");        // usuario de MySQL
-    private static final String PASSWORD = System.getenv().getOrDefault("BANCO_DB_PASSWORD", "");            // en XAMPP root no tiene clave
+    public static final String JNDI_POOL = "java:comp/env/jdbc/BancoUDB";
 
-    // URL de conexion JDBC armada con los datos de arriba
-    // useSSL=false -> no usar SSL en local, serverTimezone=UTC -> zona horaria,
-    // allowPublicKeyRetrieval=true -> permite conectar con usuarios de MySQL 8,
-    // characterEncoding=UTF-8 -> para que las tildes y la ñ se lean bien
+
+    private static final String HOST     = System.getenv().getOrDefault("BANCO_DB_HOST", "localhost");
+    private static final String PUERTO   = System.getenv().getOrDefault("BANCO_DB_PUERTO", "3306");
+    private static final String BASE     = System.getenv().getOrDefault("BANCO_DB_BASE", "banco_udb");
+    private static final String USUARIO  = System.getenv().getOrDefault("BANCO_DB_USUARIO", "root");
+    private static final String PASSWORD = System.getenv().getOrDefault("BANCO_DB_PASSWORD", "");
+
     private static final String URL = "jdbc:mysql://" + HOST + ":" + PUERTO + "/" + BASE
             + "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8";
 
-    // constructor privado: no se crean objetos de esta clase, todo es static
+    private static volatile DataSource pool;
+    private static boolean avisoSinPool = false;  
+
     private ConexionDB() {
     }
 
-    /**
-     * Abre una conexion nueva con MySQL.
-     * Quien la use debe cerrarla (lo mejor es usar try-with-resources).
-     */
     public static Connection getConexion() throws SQLException {
+        DataSource ds = obtenerPool();
+        if (ds != null) {
+            try {
+                Connection con = ds.getConnection();
+                log.debug("Conexion prestada del pool");
+                return con;
+            } catch (SQLException e) {
+                log.error("El pool no entrego una conexion (" + e.getMessage()
+                        + "). Se intentara conexion directa.", e);
+            }
+        }
+        return conexionDirecta();
+    }
+
+    public static boolean usaPool() {
+        return obtenerPool() != null;
+    }
+
+
+    private static DataSource obtenerPool() {
+        DataSource ds = pool;
+        if (ds != null) {
+            return ds;
+        }
+        synchronized (ConexionDB.class) {
+            if (pool != null) {
+                return pool;
+            }
+            try {
+                Context init = new InitialContext();
+                pool = (DataSource) init.lookup(JNDI_POOL);
+                log.info("Pool de conexiones JNDI activo: " + JNDI_POOL);
+            } catch (NamingException e) {
+                if (!avisoSinPool) {
+                    avisoSinPool = true;
+                    log.warn("No se encontro " + JNDI_POOL
+                            + ". Revise META-INF/context.xml y el <resource-ref> de web.xml. "
+                            + "Mientras tanto se usa conexion directa. " + e.getMessage());
+                }
+            }
+            return pool;
+        }
+    }
+
+
+    private static Connection conexionDirecta() throws SQLException {
         try {
-            // cargamos la clase del driver de MySQL (viene en el .jar de WEB-INF/lib)
             Class.forName("com.mysql.cj.jdbc.Driver");
-            log.debug("Conectando a la base de datos: " + URL);
-            // abrimos la conexion y la devolvemos
-            Connection con = DriverManager.getConnection(URL, USUARIO, PASSWORD);
-            log.debug("Conexion abierta con la base " + BASE);
-            return con;
+            log.debug("Abriendo conexion directa: " + URL);
+            return DriverManager.getConnection(URL, USUARIO, PASSWORD);
         } catch (ClassNotFoundException e) {
-            // si entra aqui es porque falta el .jar del driver en el proyecto
             log.fatal("No se encontro el driver de MySQL (falta el .jar en WEB-INF/lib)", e);
             throw new SQLException("No se encontró el driver de MySQL (falta el .jar)", e);
         } catch (SQLException e) {
-            // MySQL apagado, la base no existe o el usuario/clave de MySQL estan mal
             log.fatal("No se pudo conectar a la base de datos " + BASE + ": " + e.getMessage());
-            throw e;   // la volvemos a lanzar para que el DAO y el servlet se enteren
+            throw e;
         }
+    }
+
+    /**
+     * Diagnostico para el manual de despliegue: dice si hay pool, si la BD
+     * responde y que versiones se usan. Nunca devuelve la contraseña.
+     * Lo llama AplicacionListener al arrancar la aplicacion.
+     */
+    public static String diagnostico() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Modo=").append(usaPool() ? "POOL JNDI" : "DriverManager (respaldo)");
+        try (Connection con = getConexion()) {
+            DatabaseMetaData md = con.getMetaData();
+            sb.append(" | Conexion=OK")
+              .append(" | BD=").append(md.getDatabaseProductName())
+              .append(" ").append(md.getDatabaseProductVersion())
+              .append(" | Driver=").append(md.getDriverName())
+              .append(" ").append(md.getDriverVersion());
+        } catch (SQLException e) {
+            sb.append(" | Conexion=FALLO -> ").append(e.getMessage());
+        }
+        return sb.toString();
     }
 }
